@@ -46,7 +46,6 @@ import com.mtnmanager.sdk.infrastructure.containsUnknownDefaultOpenApiCase
  * @param opensAt Opening time in 24-hour format (HH:MM), in resort's local timezone.  `null` if closed on this day.
  * @param closesAt Closing time in 24-hour format (HH:MM), in resort's local timezone.  `null` if closed on this day.
  * @param closureReason Optional reason code for closure.
- * @param specialEvent Special event for this day.
  * @param amenities Per-amenity hours for this day. Only included when amenity hours are configured.
  */
 @Serializable
@@ -76,10 +75,6 @@ data class CalendarDay (
     /* Optional reason code for closure. */
     @Contextual @SerialName(value = "closure_reason")
     val closureReason: ClosureReason? = null,
-
-    /* Special event for this day. */
-    @SerialName(value = "special_event")
-    val specialEvent: kotlin.String? = null,
 
     /* Per-amenity hours for this day. Only included when amenity hours are configured. */
     @SerialName(value = "amenities")

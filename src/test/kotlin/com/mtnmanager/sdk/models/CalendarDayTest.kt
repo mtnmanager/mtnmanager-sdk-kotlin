@@ -72,12 +72,6 @@ class CalendarDayTest : ShouldSpec() {
             //modelInstance.closureReason shouldBe ("TODO")
         }
 
-        // to test the property `specialEvent` - Special event for this day.
-        should("test specialEvent") {
-            // uncomment below to test the property
-            //modelInstance.specialEvent shouldBe ("TODO")
-        }
-
         // to test the property `amenities` - Per-amenity hours for this day. Only included when amenity hours are configured.
         should("test amenities") {
             // uncomment below to test the property

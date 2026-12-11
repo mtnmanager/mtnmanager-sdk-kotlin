@@ -103,7 +103,7 @@ class RunTest : ShouldSpec() {
             //modelInstance.number shouldBe ("TODO")
         }
 
-        // to test the property `lastGroomed` - When the run was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), or if the runs grooming feature is disabled.
+        // to test the property `lastGroomed` - When the run was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), if the run is closed, or if the runs  grooming feature is disabled.
         should("test lastGroomed") {
             // uncomment below to test the property
             //modelInstance.lastGroomed shouldBe ("TODO")

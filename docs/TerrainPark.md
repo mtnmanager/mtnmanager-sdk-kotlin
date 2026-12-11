@@ -13,7 +13,7 @@
 | **features** | [**kotlin.collections.List&lt;TerrainParkFeature&gt;**](TerrainParkFeature.md) | Features within this terrain park (jumps, boxes, rails, etc.). |  |
 | **updatedAt** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) | When this terrain park or any of its features was last updated. |  |
 | **number** | **kotlin.Int** | Optional terrain park number. |  [optional] |
-| **lastGroomed** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) | When the terrain park was last groomed.  &#x60;null&#x60; if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), or if the terrain park grooming feature  is disabled. |  [optional] |
+| **lastGroomed** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) | When the terrain park was last groomed.  &#x60;null&#x60; if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), if the terrain park is closed, or if  the terrain park grooming feature is disabled. |  [optional] |
 | **snowSinceGroomedCm** | **kotlin.Int** | New snow (cm) reported since &#x60;last_groomed&#x60;. Absent unless the park  was groomed within the last 24 hours and the resort keeps a snow report. |  [optional] |
 | **snowSinceGroomedIn** | **kotlin.Int** | New snow (inches) reported since &#x60;last_groomed&#x60;; see  &#x60;snow_since_groomed_cm&#x60;. |  [optional] |
 | **areaUuid** | **kotlin.String** | UUID of the area this terrain park belongs to, if assigned. |  [optional] |

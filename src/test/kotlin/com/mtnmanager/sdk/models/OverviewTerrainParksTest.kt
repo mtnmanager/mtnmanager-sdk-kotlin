@@ -39,7 +39,7 @@ class OverviewTerrainParksTest : ShouldSpec() {
             //modelInstance.total shouldBe ("TODO")
         }
 
-        // to test the property `updatedAt` - When the most recent update to terrain park status was made.
+        // to test the property `updatedAt` - When the most recent update to terrain park status or grooming was  made: the latest of the parks' own updates and their `last_groomed`.
         should("test updatedAt") {
             // uncomment below to test the property
             //modelInstance.updatedAt shouldBe ("TODO")
@@ -51,7 +51,7 @@ class OverviewTerrainParksTest : ShouldSpec() {
             //modelInstance.`open` shouldBe ("TODO")
         }
 
-        // to test the property `groomed` - Number of terrain parks groomed since the resort last closed (see  `groomed_today`).  Not included if the terrain park grooming feature is disabled.
+        // to test the property `groomed` - Number of terrain parks groomed since the resort last closed (see  `groomed_today`). Closed terrain parks are not counted.  Not included if the terrain park grooming feature is disabled.
         should("test groomed") {
             // uncomment below to test the property
             //modelInstance.groomed shouldBe ("TODO")

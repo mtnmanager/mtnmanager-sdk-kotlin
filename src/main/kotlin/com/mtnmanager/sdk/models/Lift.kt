@@ -57,8 +57,8 @@ import com.mtnmanager.sdk.infrastructure.containsUnknownDefaultOpenApiCase
  * @param verticalRiseFt Vertical rise of the lift in feet.
  * @param verticalRiseM Vertical rise of the lift in meters.
  * @param waitTimeMinutes Current estimated wait time in minutes, if available.  Always `null` when the lift is closed.
- * @param opensAt Today's scheduled opening time in 24-hour format (HH:MM), in resort's local timezone.  `null` if the lift has no scheduled hours for today.
- * @param closesAt Today's scheduled closing time in 24-hour format (HH:MM), in resort's local timezone.  `null` if the lift has no scheduled hours for today.
+ * @param opensAt Today's opening time in 24-hour format (HH:MM), in the resort's local timezone.  Omitted when the lift has no schedule, or isn't scheduled to open today.
+ * @param closesAt Today's closing time in 24-hour format (HH:MM), in the resort's local timezone.  Omitted when the lift has no schedule, or isn't scheduled to open today.
  * @param areaUuid UUID of the area this lift belongs to, if assigned.
  * @param areaName Name of the area this lift belongs to, if assigned.
  * @param areaDisplayOrder Display order of the area this lift belongs to, if assigned, for sorting purposes.
@@ -136,11 +136,11 @@ data class Lift (
     @SerialName(value = "wait_time_minutes")
     val waitTimeMinutes: kotlin.Long? = null,
 
-    /* Today's scheduled opening time in 24-hour format (HH:MM), in resort's local timezone.  `null` if the lift has no scheduled hours for today. */
+    /* Today's opening time in 24-hour format (HH:MM), in the resort's local timezone.  Omitted when the lift has no schedule, or isn't scheduled to open today. */
     @SerialName(value = "opens_at")
     val opensAt: kotlin.String? = null,
 
-    /* Today's scheduled closing time in 24-hour format (HH:MM), in resort's local timezone.  `null` if the lift has no scheduled hours for today. */
+    /* Today's closing time in 24-hour format (HH:MM), in the resort's local timezone.  Omitted when the lift has no schedule, or isn't scheduled to open today. */
     @SerialName(value = "closes_at")
     val closesAt: kotlin.String? = null,
 

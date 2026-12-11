@@ -138,13 +138,13 @@ class LiftTest : ShouldSpec() {
             //modelInstance.waitTimeMinutes shouldBe ("TODO")
         }
 
-        // to test the property `opensAt` - Today's scheduled opening time in 24-hour format (HH:MM), in resort's local timezone.  `null` if the lift has no scheduled hours for today.
+        // to test the property `opensAt` - Today's opening time in 24-hour format (HH:MM), in the resort's local timezone.  Omitted when the lift has no schedule, or isn't scheduled to open today.
         should("test opensAt") {
             // uncomment below to test the property
             //modelInstance.opensAt shouldBe ("TODO")
         }
 
-        // to test the property `closesAt` - Today's scheduled closing time in 24-hour format (HH:MM), in resort's local timezone.  `null` if the lift has no scheduled hours for today.
+        // to test the property `closesAt` - Today's closing time in 24-hour format (HH:MM), in the resort's local timezone.  Omitted when the lift has no schedule, or isn't scheduled to open today.
         should("test closesAt") {
             // uncomment below to test the property
             //modelInstance.closesAt shouldBe ("TODO")

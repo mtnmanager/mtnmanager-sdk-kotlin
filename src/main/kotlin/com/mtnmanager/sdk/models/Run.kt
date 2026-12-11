@@ -52,7 +52,7 @@ import com.mtnmanager.sdk.infrastructure.containsUnknownDefaultOpenApiCase
  * @param conditionNotes Notes about current conditions on this run.
  * @param updatedAt When this run's information was last updated.
  * @param number Optional run number.
- * @param lastGroomed When the run was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), or if the runs grooming feature is disabled.
+ * @param lastGroomed When the run was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), if the run is closed, or if the runs  grooming feature is disabled.
  * @param snowSinceGroomedCm New snow (cm) reported since `last_groomed` (\"groomed with fresh\").  Absent unless the run was groomed within the last 24 hours and the  resort keeps a snow report.
  * @param snowSinceGroomedIn New snow (inches) reported since `last_groomed`; see  `snow_since_groomed_cm`.
  * @param areaUuid UUID of the area this run belongs to, if assigned.
@@ -109,7 +109,7 @@ data class Run (
     @SerialName(value = "number")
     val number: kotlin.Int? = null,
 
-    /* When the run was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), or if the runs grooming feature is disabled. */
+    /* When the run was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), if the run is closed, or if the runs  grooming feature is disabled. */
     @Contextual @SerialName(value = "last_groomed")
     val lastGroomed: java.time.OffsetDateTime? = null,
 

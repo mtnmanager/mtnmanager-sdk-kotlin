@@ -50,7 +50,7 @@ import com.mtnmanager.sdk.infrastructure.containsUnknownDefaultOpenApiCase
  * @param features Features within this terrain park (jumps, boxes, rails, etc.).
  * @param updatedAt When this terrain park or any of its features was last updated.
  * @param number Optional terrain park number.
- * @param lastGroomed When the terrain park was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), or if the terrain park grooming feature  is disabled.
+ * @param lastGroomed When the terrain park was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), if the terrain park is closed, or if  the terrain park grooming feature is disabled.
  * @param snowSinceGroomedCm New snow (cm) reported since `last_groomed`. Absent unless the park  was groomed within the last 24 hours and the resort keeps a snow report.
  * @param snowSinceGroomedIn New snow (inches) reported since `last_groomed`; see  `snow_since_groomed_cm`.
  * @param areaUuid UUID of the area this terrain park belongs to, if assigned.
@@ -99,7 +99,7 @@ data class TerrainPark (
     @SerialName(value = "number")
     val number: kotlin.Int? = null,
 
-    /* When the terrain park was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), or if the terrain park grooming feature  is disabled. */
+    /* When the terrain park was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), if the terrain park is closed, or if  the terrain park grooming feature is disabled. */
     @Contextual @SerialName(value = "last_groomed")
     val lastGroomed: java.time.OffsetDateTime? = null,
 

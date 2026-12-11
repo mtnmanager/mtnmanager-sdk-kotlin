@@ -15,7 +15,7 @@
 | **conditionNotes** | **kotlin.String** | Notes about current conditions on this run. |  |
 | **updatedAt** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) | When this run&#39;s information was last updated. |  |
 | **number** | **kotlin.Int** | Optional run number. |  [optional] |
-| **lastGroomed** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) | When the run was last groomed.  &#x60;null&#x60; if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), or if the runs grooming feature is disabled. |  [optional] |
+| **lastGroomed** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) | When the run was last groomed.  &#x60;null&#x60; if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), if the run is closed, or if the runs  grooming feature is disabled. |  [optional] |
 | **snowSinceGroomedCm** | **kotlin.Int** | New snow (cm) reported since &#x60;last_groomed&#x60; (\&quot;groomed with fresh\&quot;).  Absent unless the run was groomed within the last 24 hours and the  resort keeps a snow report. |  [optional] |
 | **snowSinceGroomedIn** | **kotlin.Int** | New snow (inches) reported since &#x60;last_groomed&#x60;; see  &#x60;snow_since_groomed_cm&#x60;. |  [optional] |
 | **areaUuid** | **kotlin.String** | UUID of the area this run belongs to, if assigned. |  [optional] |

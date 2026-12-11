@@ -13,10 +13,12 @@ interface UnknownCaseCheckable {
 /**
  * Returns true when the receiver — or, for collections, any of its items — implements
  * [UnknownCaseCheckable] and reports that it contains an unknown default enum case.
- * Returns false for null receivers and types that do not implement [UnknownCaseCheckable].
+ * [NullEncodable.EncodeValue] is unwrapped. Returns false for null receivers and types that do
+ * not implement [UnknownCaseCheckable].
  */
 internal fun kotlin.Any?.containsUnknownDefaultOpenApiCase(): kotlin.Boolean = when (this) {
     is UnknownCaseCheckable -> containsUnknownDefaultOpenApiCase
+    is NullEncodable.EncodeValue<*> -> value.containsUnknownDefaultOpenApiCase()
     is kotlin.collections.Iterable<*> -> any { it.containsUnknownDefaultOpenApiCase() }
     is kotlin.Array<*> -> any { it.containsUnknownDefaultOpenApiCase() }
     else -> false

@@ -37,9 +37,9 @@ import kotlinx.serialization.encoding.Encoder
  * Terrain park statistics: open/groomed/total counts and last-updated timestamp.
  *
  * @param total Total number of terrain parks at the resort.
- * @param updatedAt When the most recent update to terrain park status was made.
+ * @param updatedAt When the most recent update to terrain park status or grooming was  made: the latest of the parks' own updates and their `last_groomed`.
  * @param `open` Number of terrain parks currently open.  Not included if the terrain parks status feature is disabled.
- * @param groomed Number of terrain parks groomed since the resort last closed (see  `groomed_today`).  Not included if the terrain park grooming feature is disabled.
+ * @param groomed Number of terrain parks groomed since the resort last closed (see  `groomed_today`). Closed terrain parks are not counted.  Not included if the terrain park grooming feature is disabled.
  */
 @Serializable
 
@@ -49,7 +49,7 @@ data class OverviewTerrainParks (
     @SerialName(value = "total")
     val total: kotlin.Long,
 
-    /* When the most recent update to terrain park status was made. */
+    /* When the most recent update to terrain park status or grooming was  made: the latest of the parks' own updates and their `last_groomed`. */
     @Contextual @SerialName(value = "updated_at")
     val updatedAt: java.time.OffsetDateTime,
 
@@ -57,7 +57,7 @@ data class OverviewTerrainParks (
     @SerialName(value = "open")
     val `open`: kotlin.Long? = null,
 
-    /* Number of terrain parks groomed since the resort last closed (see  `groomed_today`).  Not included if the terrain park grooming feature is disabled. */
+    /* Number of terrain parks groomed since the resort last closed (see  `groomed_today`). Closed terrain parks are not counted.  Not included if the terrain park grooming feature is disabled. */
     @SerialName(value = "groomed")
     val groomed: kotlin.Long? = null
 
