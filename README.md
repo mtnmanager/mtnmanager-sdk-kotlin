@@ -47,10 +47,12 @@ All URIs are relative to *https://your-resort.mtnmanager.com*
 | Class | Method | HTTP request | Description |
 | ------------ | ------------- | ------------- | ------------- |
 | *MtnManagerApi* | [**getAmenities**](docs/MtnManagerApi.md#getamenities) | **GET** /api/v1/report/amenities | Get amenities |
+| *MtnManagerApi* | [**getAppContent**](docs/MtnManagerApi.md#getappcontent) | **GET** /api/v1/report/app/content | Get app content |
 | *MtnManagerApi* | [**getAppReport**](docs/MtnManagerApi.md#getappreport) | **GET** /api/v1/report/app | Get app report |
 | *MtnManagerApi* | [**getFullReport**](docs/MtnManagerApi.md#getfullreport) | **GET** /api/v1/report | Get full report |
 | *MtnManagerApi* | [**getHours**](docs/MtnManagerApi.md#gethours) | **GET** /api/v1/report/hours | Get operating hours |
 | *MtnManagerApi* | [**getLifts**](docs/MtnManagerApi.md#getlifts) | **GET** /api/v1/report/lifts | Get lifts |
+| *MtnManagerApi* | [**getMenus**](docs/MtnManagerApi.md#getmenus) | **GET** /api/v1/report/amenities/menus | Get menus |
 | *MtnManagerApi* | [**getOverview**](docs/MtnManagerApi.md#getoverview) | **GET** /api/v1/report/overview | Get overview |
 | *MtnManagerApi* | [**getParkingLots**](docs/MtnManagerApi.md#getparkinglots) | **GET** /api/v1/report/parking-lots | Get parking lots |
 | *MtnManagerApi* | [**getRuns**](docs/MtnManagerApi.md#getruns) | **GET** /api/v1/report/runs | Get runs |
@@ -68,12 +70,21 @@ All URIs are relative to *https://your-resort.mtnmanager.com*
 <a id="documentation-for-models"></a>
 ## Documentation for Models
 
+ - [com.mtnmanager.sdk.models.Allergen](docs/Allergen.md)
  - [com.mtnmanager.sdk.models.Amenity](docs/Amenity.md)
  - [com.mtnmanager.sdk.models.AmenityCalendarEntry](docs/AmenityCalendarEntry.md)
  - [com.mtnmanager.sdk.models.AmenityCategory](docs/AmenityCategory.md)
+ - [com.mtnmanager.sdk.models.AmenityMenuSummary](docs/AmenityMenuSummary.md)
  - [com.mtnmanager.sdk.models.AmenitySchedule](docs/AmenitySchedule.md)
  - [com.mtnmanager.sdk.models.AmenityStatus](docs/AmenityStatus.md)
  - [com.mtnmanager.sdk.models.AppConfig](docs/AppConfig.md)
+ - [com.mtnmanager.sdk.models.AppContent](docs/AppContent.md)
+ - [com.mtnmanager.sdk.models.AppContentImage](docs/AppContentImage.md)
+ - [com.mtnmanager.sdk.models.AppContentImageVariant](docs/AppContentImageVariant.md)
+ - [com.mtnmanager.sdk.models.AppContentLink](docs/AppContentLink.md)
+ - [com.mtnmanager.sdk.models.AppEvent](docs/AppEvent.md)
+ - [com.mtnmanager.sdk.models.AppEventDate](docs/AppEventDate.md)
+ - [com.mtnmanager.sdk.models.AppNewsArticle](docs/AppNewsArticle.md)
  - [com.mtnmanager.sdk.models.AppReport](docs/AppReport.md)
  - [com.mtnmanager.sdk.models.CalendarDay](docs/CalendarDay.md)
  - [com.mtnmanager.sdk.models.ClosureReason](docs/ClosureReason.md)
@@ -84,6 +95,7 @@ All URIs are relative to *https://your-resort.mtnmanager.com*
  - [com.mtnmanager.sdk.models.DailyForecastImperial](docs/DailyForecastImperial.md)
  - [com.mtnmanager.sdk.models.DailyForecastMetric](docs/DailyForecastMetric.md)
  - [com.mtnmanager.sdk.models.DayOfWeek](docs/DayOfWeek.md)
+ - [com.mtnmanager.sdk.models.DietaryTag](docs/DietaryTag.md)
  - [com.mtnmanager.sdk.models.EntityImage](docs/EntityImage.md)
  - [com.mtnmanager.sdk.models.FeatureSize](docs/FeatureSize.md)
  - [com.mtnmanager.sdk.models.FeatureType](docs/FeatureType.md)
@@ -98,10 +110,19 @@ All URIs are relative to *https://your-resort.mtnmanager.com*
  - [com.mtnmanager.sdk.models.LabelOffset](docs/LabelOffset.md)
  - [com.mtnmanager.sdk.models.Language](docs/Language.md)
  - [com.mtnmanager.sdk.models.Lift](docs/Lift.md)
+ - [com.mtnmanager.sdk.models.LiftCalendarEntry](docs/LiftCalendarEntry.md)
+ - [com.mtnmanager.sdk.models.LiftSchedule](docs/LiftSchedule.md)
  - [com.mtnmanager.sdk.models.LiftStatus](docs/LiftStatus.md)
  - [com.mtnmanager.sdk.models.LiftType](docs/LiftType.md)
  - [com.mtnmanager.sdk.models.LinkedLift](docs/LinkedLift.md)
  - [com.mtnmanager.sdk.models.MarkerIcon](docs/MarkerIcon.md)
+ - [com.mtnmanager.sdk.models.Menu](docs/Menu.md)
+ - [com.mtnmanager.sdk.models.MenuAvailability](docs/MenuAvailability.md)
+ - [com.mtnmanager.sdk.models.MenuItem](docs/MenuItem.md)
+ - [com.mtnmanager.sdk.models.MenuKind](docs/MenuKind.md)
+ - [com.mtnmanager.sdk.models.MenuPdf](docs/MenuPdf.md)
+ - [com.mtnmanager.sdk.models.MenuPriceVariant](docs/MenuPriceVariant.md)
+ - [com.mtnmanager.sdk.models.MenuSection](docs/MenuSection.md)
  - [com.mtnmanager.sdk.models.MobileAppBanner](docs/MobileAppBanner.md)
  - [com.mtnmanager.sdk.models.OperatingHours](docs/OperatingHours.md)
  - [com.mtnmanager.sdk.models.Overview](docs/Overview.md)

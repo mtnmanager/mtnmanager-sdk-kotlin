@@ -29,6 +29,7 @@ import io.kotlintest.specs.ShouldSpec
 import com.mtnmanager.sdk.models.OperatingHours
 import com.mtnmanager.sdk.models.AmenitySchedule
 import com.mtnmanager.sdk.models.CalendarDay
+import com.mtnmanager.sdk.models.LiftSchedule
 import com.mtnmanager.sdk.models.Schedule
 
 class OperatingHoursTest : ShouldSpec() {
@@ -52,6 +53,12 @@ class OperatingHoursTest : ShouldSpec() {
         should("test amenitySchedules") {
             // uncomment below to test the property
             //modelInstance.amenitySchedules shouldBe ("TODO")
+        }
+
+        // to test the property `liftSchedules` - Per-lift operating schedules, in lift number order. Only included when  lift hours are configured.
+        should("test liftSchedules") {
+            // uncomment below to test the property
+            //modelInstance.liftSchedules shouldBe ("TODO")
         }
 
     }

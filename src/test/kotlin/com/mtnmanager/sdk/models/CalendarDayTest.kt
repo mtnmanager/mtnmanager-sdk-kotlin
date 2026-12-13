@@ -30,6 +30,7 @@ import com.mtnmanager.sdk.models.CalendarDay
 import com.mtnmanager.sdk.models.AmenityCalendarEntry
 import com.mtnmanager.sdk.models.ClosureReason
 import com.mtnmanager.sdk.models.DayOfWeek
+import com.mtnmanager.sdk.models.LiftCalendarEntry
 
 class CalendarDayTest : ShouldSpec() {
     init {
@@ -76,6 +77,12 @@ class CalendarDayTest : ShouldSpec() {
         should("test amenities") {
             // uncomment below to test the property
             //modelInstance.amenities shouldBe ("TODO")
+        }
+
+        // to test the property `lifts` - Per-lift hours for this day. Only included when lift hours are configured.
+        should("test lifts") {
+            // uncomment below to test the property
+            //modelInstance.lifts shouldBe ("TODO")
         }
 
     }

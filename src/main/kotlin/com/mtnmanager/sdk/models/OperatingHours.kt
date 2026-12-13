@@ -25,6 +25,7 @@ package com.mtnmanager.sdk.models
 
 import com.mtnmanager.sdk.models.AmenitySchedule
 import com.mtnmanager.sdk.models.CalendarDay
+import com.mtnmanager.sdk.models.LiftSchedule
 import com.mtnmanager.sdk.models.Schedule
 
 import kotlinx.serialization.Serializable
@@ -42,6 +43,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param schedules Recurring operating schedules currently in effect or upcoming.  Excludes single-day overrides and past schedules.
  * @param calendarDays List of all days the resort is open (or a closure override).  Ordered chronologically, spanning from the earliest scheduled date  to the latest scheduled date in the currently defined operating hours.
  * @param amenitySchedules Per-amenity operating schedules. Only included when amenity hours are configured.
+ * @param liftSchedules Per-lift operating schedules, in lift number order. Only included when  lift hours are configured.
  */
 @Serializable
 
@@ -57,7 +59,11 @@ data class OperatingHours (
 
     /* Per-amenity operating schedules. Only included when amenity hours are configured. */
     @SerialName(value = "amenity_schedules")
-    val amenitySchedules: kotlin.collections.List<AmenitySchedule>? = null
+    val amenitySchedules: kotlin.collections.List<AmenitySchedule>? = null,
+
+    /* Per-lift operating schedules, in lift number order. Only included when  lift hours are configured. */
+    @SerialName(value = "lift_schedules")
+    val liftSchedules: kotlin.collections.List<LiftSchedule>? = null
 
 ) {
 

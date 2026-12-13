@@ -28,6 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import com.mtnmanager.sdk.models.Amenity
 import com.mtnmanager.sdk.models.AmenityCategory
+import com.mtnmanager.sdk.models.AmenityMenuSummary
 import com.mtnmanager.sdk.models.AmenityStatus
 import com.mtnmanager.sdk.models.EntityImage
 import com.mtnmanager.sdk.models.Schedule
@@ -73,6 +74,12 @@ class AmenityTest : ShouldSpec() {
             //modelInstance.website shouldBe ("TODO")
         }
 
+        // to test the property `bookingUrl` - Booking URL for the amenity, empty if it has none. Either a plain link  to open as it is, or, for booking a stay, a template in Google Hotel  Ads' variables to fill with the guest's choices: the check-in date as  `(CHECKINYEAR)`, `(CHECKINMONTH)` and `(CHECKINDAY)` (zero-padded),  with `(LENGTH)` (nights) or the check-out date as `(CHECKOUTYEAR)`,  `(CHECKOUTMONTH)` and `(CHECKOUTDAY)`. It may also take the guests,  `(NUM-ADULTS)` and `(NUM-CHILDREN)` or `(NUM-GUESTS)`, and the  two-letter language, `(USER-LANGUAGE)`. Ask only for what it uses.
+        should("test bookingUrl") {
+            // uncomment below to test the property
+            //modelInstance.bookingUrl shouldBe ("TODO")
+        }
+
         // to test the property `status` - Current operational status (open, closed, on_hold, or unknown). Always  `unknown` when the resort doesn't track amenity status, or this amenity  doesn't report one.
         should("test status") {
             // uncomment below to test the property
@@ -103,10 +110,22 @@ class AmenityTest : ShouldSpec() {
             //modelInstance.closesAt shouldBe ("TODO")
         }
 
+        // to test the property `logoUrl` - Full public URL to the amenity's logo image (a PNG, separate from its  images). `null` if no logo is set.
+        should("test logoUrl") {
+            // uncomment below to test the property
+            //modelInstance.logoUrl shouldBe ("TODO")
+        }
+
         // to test the property `images` - Images attached to this amenity, ordered for display. Each includes a  ThumbHash for rendering a blurred placeholder while the image loads.
         should("test images") {
             // uncomment below to test the property
             //modelInstance.images shouldBe ("TODO")
+        }
+
+        // to test the property `menus` - The amenity's published menus that are in season, in order. Empty when  it has none. The full menus are at `GET /api/v1/report/amenities/menus`.
+        should("test menus") {
+            // uncomment below to test the property
+            //modelInstance.menus shouldBe ("TODO")
         }
 
     }

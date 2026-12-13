@@ -26,6 +26,7 @@ package com.mtnmanager.sdk.models
 import com.mtnmanager.sdk.models.AmenityCalendarEntry
 import com.mtnmanager.sdk.models.ClosureReason
 import com.mtnmanager.sdk.models.DayOfWeek
+import com.mtnmanager.sdk.models.LiftCalendarEntry
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -47,6 +48,7 @@ import com.mtnmanager.sdk.infrastructure.containsUnknownDefaultOpenApiCase
  * @param closesAt Closing time in 24-hour format (HH:MM), in resort's local timezone.  `null` if closed on this day.
  * @param closureReason Optional reason code for closure.
  * @param amenities Per-amenity hours for this day. Only included when amenity hours are configured.
+ * @param lifts Per-lift hours for this day. Only included when lift hours are configured.
  */
 @Serializable
 
@@ -78,7 +80,11 @@ data class CalendarDay (
 
     /* Per-amenity hours for this day. Only included when amenity hours are configured. */
     @SerialName(value = "amenities")
-    val amenities: kotlin.collections.List<AmenityCalendarEntry>? = null
+    val amenities: kotlin.collections.List<AmenityCalendarEntry>? = null,
+
+    /* Per-lift hours for this day. Only included when lift hours are configured. */
+    @SerialName(value = "lifts")
+    val lifts: kotlin.collections.List<LiftCalendarEntry>? = null
 
 ) : com.mtnmanager.sdk.infrastructure.UnknownCaseCheckable {
 

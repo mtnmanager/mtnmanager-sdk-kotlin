@@ -24,6 +24,7 @@
 package com.mtnmanager.sdk.models
 
 import com.mtnmanager.sdk.models.AmenityCategory
+import com.mtnmanager.sdk.models.AmenityMenuSummary
 import com.mtnmanager.sdk.models.AmenityStatus
 import com.mtnmanager.sdk.models.EntityImage
 import com.mtnmanager.sdk.models.Schedule
@@ -47,12 +48,15 @@ import com.mtnmanager.sdk.infrastructure.containsUnknownDefaultOpenApiCase
  * @param slug URL-friendly name of the amenity.
  * @param category Category classification (e.g. restaurant, lodge, ski_school).
  * @param website Website URL for the amenity, if available.
+ * @param bookingUrl Booking URL for the amenity, empty if it has none. Either a plain link  to open as it is, or, for booking a stay, a template in Google Hotel  Ads' variables to fill with the guest's choices: the check-in date as  `(CHECKINYEAR)`, `(CHECKINMONTH)` and `(CHECKINDAY)` (zero-padded),  with `(LENGTH)` (nights) or the check-out date as `(CHECKOUTYEAR)`,  `(CHECKOUTMONTH)` and `(CHECKOUTDAY)`. It may also take the guests,  `(NUM-ADULTS)` and `(NUM-CHILDREN)` or `(NUM-GUESTS)`, and the  two-letter language, `(USER-LANGUAGE)`. Ask only for what it uses.
  * @param status Current operational status (open, closed, on_hold, or unknown). Always  `unknown` when the resort doesn't track amenity status, or this amenity  doesn't report one.
  * @param hasOperatingHours Whether this amenity reports operating hours. When false, clients should  not expect `opens_at`, `closes_at`, or `schedules` to ever be populated.
  * @param schedules Recurring operating schedules for this amenity (e.g. \"Saturday & Sunday,  9:00 a.m. to 4:00 p.m.\"), with both human-readable and structured fields.
  * @param opensAt Today's scheduled opening time in 24-hour format (HH:MM), in resort's local timezone.
  * @param closesAt Today's scheduled closing time in 24-hour format (HH:MM), in resort's local timezone.
+ * @param logoUrl Full public URL to the amenity's logo image (a PNG, separate from its  images). `null` if no logo is set.
  * @param images Images attached to this amenity, ordered for display. Each includes a  ThumbHash for rendering a blurred placeholder while the image loads.
+ * @param menus The amenity's published menus that are in season, in order. Empty when  it has none. The full menus are at `GET /api/v1/report/amenities/menus`.
  */
 @Serializable
 
@@ -82,6 +86,10 @@ data class Amenity (
     @SerialName(value = "website")
     val website: kotlin.String,
 
+    /* Booking URL for the amenity, empty if it has none. Either a plain link  to open as it is, or, for booking a stay, a template in Google Hotel  Ads' variables to fill with the guest's choices: the check-in date as  `(CHECKINYEAR)`, `(CHECKINMONTH)` and `(CHECKINDAY)` (zero-padded),  with `(LENGTH)` (nights) or the check-out date as `(CHECKOUTYEAR)`,  `(CHECKOUTMONTH)` and `(CHECKOUTDAY)`. It may also take the guests,  `(NUM-ADULTS)` and `(NUM-CHILDREN)` or `(NUM-GUESTS)`, and the  two-letter language, `(USER-LANGUAGE)`. Ask only for what it uses. */
+    @SerialName(value = "booking_url")
+    val bookingUrl: kotlin.String,
+
     /* Current operational status (open, closed, on_hold, or unknown). Always  `unknown` when the resort doesn't track amenity status, or this amenity  doesn't report one. */
     @Contextual @SerialName(value = "status")
     val status: AmenityStatus,
@@ -102,9 +110,17 @@ data class Amenity (
     @SerialName(value = "closes_at")
     val closesAt: kotlin.String? = null,
 
+    /* Full public URL to the amenity's logo image (a PNG, separate from its  images). `null` if no logo is set. */
+    @SerialName(value = "logo_url")
+    val logoUrl: kotlin.String? = null,
+
     /* Images attached to this amenity, ordered for display. Each includes a  ThumbHash for rendering a blurred placeholder while the image loads. */
     @SerialName(value = "images")
-    val images: kotlin.collections.List<EntityImage>? = null
+    val images: kotlin.collections.List<EntityImage>? = null,
+
+    /* The amenity's published menus that are in season, in order. Empty when  it has none. The full menus are at `GET /api/v1/report/amenities/menus`. */
+    @SerialName(value = "menus")
+    val menus: kotlin.collections.List<AmenityMenuSummary>? = null
 
 ) : com.mtnmanager.sdk.infrastructure.UnknownCaseCheckable {
 
